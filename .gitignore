@@ -1,0 +1,32 @@
+# Private food and barcode data
+foods.json
+barcodes.json
+foods.usb_before.json
+
+# API keys and private settings
+.env
+.env.*
+!.env.example
+secrets.py
+secrets.json
+config.local.*
+*.key
+*.pem
+
+# Backup files
+backup*/
+*.bak
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Temporary files
+*.log
+*.tmp
+
+# Development tools
+.vscode/
+.DS_Store
+Thumbs.db
