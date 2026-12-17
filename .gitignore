@@ -30,3 +30,9 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+# Additional private settings and inventory
+wifi_settings.py
+foods.usb_pending.json
+barcodes.pending.json
+esp32_food_backups/
+*.dpapi
