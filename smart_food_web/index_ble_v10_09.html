@@ -65,7 +65,7 @@
 #sfSettings #sfAdvanced{margin-top:16px}#sfSettings .sf-fold{margin-bottom:0}
 @media(max-width:650px){main{padding-bottom:90px}.sf-nav{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:14px 14px 0 0}.sf-nav button{font-size:.8rem}#sfHome .stats .card{padding:9px;font-size:.8rem}#sfHome .stats .num{font-size:25px}header h1{font-size:1.35rem}header p{margin-bottom:0}}
 
-</style><meta name="theme-color" content="#174b3d"><link rel="manifest" href="pwa/manifest.webmanifest"><link rel="icon" href="pwa/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="pwa/icon-192.png"></head><body><main><header><small>SMART FOOD AI / V1.0 BLE + 條碼 + AI 料理卡片</small><h1>宿舍智慧食品到期提醒盒</h1><p>管理食材、掌握期限，減少浪費。</p></header><p style="margin:12px 0"><a href="#cook09" style="color:#17654c;font-weight:700">跳至料理推薦 ↓</a></p><div class="notice">手機版使用 BLE 直接連接 ESP32；原本 V0.6 USB 伺服器仍可作為電腦備用。</div><section class="card" style="margin-top:18px" aria-labelledby="espTitle">
+</style><meta name="theme-color" content="#174b3d"><link rel="manifest" href="pwa/manifest.webmanifest"><link rel="icon" href="pwa/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="pwa/icon-192.png"></head><body><main><header><small>SMART FOOD AI / V10.10 電腦同步版 + BLE + AI 料理卡片</small><h1>宿舍智慧食品到期提醒盒</h1><p>管理食材、掌握期限，減少浪費。</p></header><p style="margin:12px 0"><a href="#cook09" style="color:#17654c;font-weight:700">跳至料理推薦 ↓</a></p><div class="notice">手機版使用 BLE 直接連接 ESP32；原本 V0.6 USB 伺服器仍可作為電腦備用。</div><section class="card" style="margin-top:18px" aria-labelledby="espTitle">
 <h2 id="espTitle">ESP32 實體食品庫存</h2>
 <div id="blePanel" class="live-panel">
 <div class="live-head"><h3>手機藍牙連線</h3><strong id="bleStatus" class="muted">尚未連線</strong></div>
@@ -82,7 +82,7 @@
 <button type="button" id="espSync">讀取 ESP32 食品</button>
 <button type="button" id="espLedOff" class="secondary" disabled>關閉燈光</button><p id="espLedMsg" role="status"></p>
 <small id="transportHint" style="display:block;margin-top:8px">BLE 只顯示已確認的資料；硬體狀態另行驗證。</small>
-<div class="stats"><div class="card">食品總數<div class="num" id="espTotal">—</div></div><div class="card">1～5 天內到期<div class="num urgent" id="espSoon">—</div></div><div class="card">今日到期／已過期<div class="num expired" id="espLate">—</div></div></div>
+<div class="stats"><div class="card">食品總數<div class="num" id="espTotal">—</div></div><div class="card">1～9 天內到期<div class="num urgent" id="espSoon">—</div></div><div class="card">今日到期／已過期<div class="num expired" id="espLate">—</div></div></div>
 <div id="espItems" style="margin-top:12px">尚無讀取結果。</div>
 <small id="espLast">尚未同步</small>
 <p id="espChangeMsg" role="status" aria-live="polite" style="margin-top:10px"></p>
@@ -106,7 +106,17 @@
 </form><p id="espAddMsg" role="status" aria-live="polite"></p>
 </div>
 </section><section class="card" id="cook09"><h2>智慧料理推薦 · 食譜</h2><p>依實際 ESP32 庫存、到期順序、現有器具及調味料推薦。優先使用 Gemini；無法生成時改用內建食譜。</p><small>按推薦才會將合格食材名稱、日期及料理條件傳至 Google Gemini（本機後端可用時）。不扣除庫存；內建食譜可離線配對。</small><div class="c9notice" id="c9stock" role="status">請先連接 ESP32 並讀取庫存。</div><section class="c9notice"><h3>我的料理器具</h3><p>AI 自動從所有已儲存的器具中選擇，無須每次勾選。</p><div id="c9tools"></div><form id="equipmentForm"><label for="equipmentDraft">新增料理器具</label><div class="seasonAdd"><input id="equipmentDraft" maxlength="200" placeholder="例如：氣炸鍋、烤箱" autocomplete="off"><button type="submit">新增</button></div></form><p id="equipmentStatus" role="status"></p><small>最多 10 種，每種 20 字；內建食譜目前僅支援平底鍋、電鍋、微波爐。</small></section><label>料理份量<select id="c9portion"><option value="0.5">0.5 人份</option><option value="1" selected>1 人份</option><option value="2">2 人份</option><option value="3">3 人份</option></select></label><label>料理時間上限<select id="c9time"><option value="10">10 分鐘</option><option value="20" selected>20 分鐘</option><option value="40">40 分鐘</option></select></label><section class="c9notice" aria-labelledby="seasonTitle"><h3 id="seasonTitle">我的調味料</h3><p>只新增目前確實擁有、保存良好的調味料。用完即可刪除。</p><div id="seasonList" class="seasonList"></div><form id="seasonForm"><label for="seasonDraft">新增調味料（可一次輸入多種）</label><div class="seasonAdd"><input id="seasonDraft" maxlength="250" placeholder="例如：食用油、醬油、黑胡椒" autocomplete="off"><button type="submit">新增</button></div></form><input id="c9seasonings" type="hidden" value=""><p id="seasonStatus" role="status"></p><small>最多 12 種，每種 20 字；飲用水預設可用。調味料與器具僅儲存在此瀏覽器，份量與時間不記憶。內建食譜仍只辨識油與鹽。</small></section><p style="margin-top:12px"><button id="c9go" type="button">推薦料理</button> <button id="c9next" type="button" class="secondary">換一批推薦</button></p><p id="c9status" role="status" aria-live="polite"></p><div class="c9grid" id="c9cards"></div><div class="c9notice"><strong>料理完成後</strong><p>若整筆食品已用完，可至庫存手動刪除；只用一部分則保留。系統不會自行扣除或刪除食品。</p><button class="secondary" type="button" id="c9manage">回到實體食品庫存</button></div><small>營養為一般食材每 100 g 參考值的估算，非品牌實測值；調味、品種與實際重量會影響結果。參考 <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>。請確認過敏原及食品保存狀況，蛋類須充分煮熟。今日到期與已過期均不推薦。</small></section><details id="sfAdvanced" class="sf-fold"><summary>進階設定與測試工具<small>日常使用不需要開啟。</small></summary><details id="sfLegacy" class="sf-fold"><summary>瀏覽器測試庫存與舊版系統設定</summary><h2 style="margin-top:24px">瀏覽器測試庫存（與 ESP32 分開）</h2><section class="stats"><div class="card">食品總數<div class="num" id="total">0</div></div><div class="card">三天內到期<div class="num urgent" id="soon">0</div></div><div class="card">已過期<div class="num expired" id="late">0</div></div></section><div class="layout"><section class="card"><h2>新增測試食品</h2><form id="add"><label>食品名稱<input id="name" maxlength="40" required></label><label>到期日期<input id="expiry" type="date" required></label><label>數量與單位<input id="qty" maxlength="40" placeholder="例如：2 顆"></label><label>商品條碼（選填）<input id="barcode" inputmode="numeric" pattern="([0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14})"></label><small>此區僅為瀏覽器測試資料。手機相機掃描請使用上方 ESP32 實體食品區。</small><br><button>新增食品</button></form><p id="msg" role="status"></p></section><section class="card"><h2>瀏覽器測試食品</h2><small>依到期日期由近到遠排列</small><div id="items"></div><button class="secondary" id="demo">載入示範食材</button></section><section class="card wide" hidden><h2>舊版測試推薦（保留相容）</h2><p>優先消耗快到期的食材。</p><label>料理食材來源<select id="recipeSource"><option value="local">瀏覽器測試庫存</option><option value="esp" disabled>ESP32 實體庫存（請先讀取）</option></select></label><label>料理時間（分鐘）<select id="minutes"><option>10</option><option selected>20</option><option>30</option></select></label><label>料理器具<select id="tool"><option>平底鍋</option><option>電鍋</option><option>微波爐</option></select></label><button id="recommend">查看優先消耗食材</button><div id="result" role="status"></div><button id="aiRecipe" type="button">AI 智慧料理推薦</button><p id="aiState" role="status"></p><div id="aiAnswer" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><small>AI 食譜可能有誤，請確認保存狀況、過敏原與充分加熱；到期日不是食品安全保證。</small></section><section class="card wide"><h2>本機 AI 與系統設定</h2><p id="connection">本機 AI：正在檢查連線</p><button class="secondary" id="checkAI">重新檢查 AI 連線</button><p>ESP32：手機 BLE／電腦 USB 備用</p><small>實體食品區支援手機相機掃描。手機使用內建食譜推薦，電腦可另用本機 AI。</small></section></div></details></details></main><script>
-const $=id=>document.getElementById(id),key='smart_food_web_test_v1';let foods=[],memory={};try{const s=JSON.parse(localStorage.getItem(key)||'{}');foods=Array.isArray(s.foods)?s.foods:[];memory=s.memory||{}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify({foods,memory}))}catch(e){$('msg').textContent='瀏覽器無法儲存資料，本次資料只保留在記憶體。'}}function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function days(f){return Math.round((Date.parse(f.expiry)-Date.parse(today()))/86400000)}function render(){foods.sort((a,b)=>a.expiry.localeCompare(b.expiry));$('total').textContent=foods.length;$('soon').textContent=foods.filter(f=>days(f)>=0&&days(f)<=3).length;$('late').textContent=foods.filter(f=>days(f)<0).length;$('items').replaceChildren();$('result').replaceChildren();if(!foods.length)$('items').textContent='目前沒有食品，可手動新增或載入示範食材。';foods.forEach((f,i)=>{let row=document.createElement('div');row.className='item';let info=document.createElement('div'),n=document.createElement('strong'),meta=document.createElement('small'),status=document.createElement('span'),b=document.createElement('button');n.textContent=f.name;meta.textContent=f.expiry+' · '+(f.qty||'未填數量')+(f.barcode?' · '+f.barcode:'');info.append(n,document.createElement('br'),meta);let d=days(f);status.textContent=d<0?'已過期':d===0?'今天到期':'剩 '+d+' 天';status.className=d<0?'expired':d<=3?'urgent':'';b.textContent='刪除';b.className='remove';b.onclick=()=>{if(confirm('刪除 '+f.name+' 的這筆測試資料？')){foods.splice(i,1);save();render()}};row.append(info,status,b);$('items').append(row)})}function add(name,expiry,qty,barcode){foods.push({name,expiry,qty,barcode});if(barcode)memory[barcode]=name;save();render()}$('expiry').value=today();$('barcode').onchange=()=>{let n=memory[$('barcode').value.trim()];if(typeof n==='string')$('name').value=n};$('add').onsubmit=e=>{e.preventDefault();let n=$('name').value.trim();if(!n)return;add(n,$('expiry').value,$('qty').value.trim(),$('barcode').value.trim());e.target.reset();$('expiry').value=today();$('msg').textContent='已新增測試食品。'};$('demo').onclick=()=>{if(!confirm('加入三筆示範食材？不會清除現有資料。'))return;for(let [n,q,k] of [['雞蛋','2 顆',1],['高麗菜','半顆',2],['豆漿','1 瓶',0]]){let d=new Date();d.setDate(d.getDate()+k);add(n,[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),q,'')}};$('recommend').onclick=()=>{let a=recipeFoods().slice(0,5);$('result').textContent=a.length?'優先考慮：'+a.map(f=>f.name+'（'+(days(f)===0?'今日到期':days(f)+' 天')+'）').join('、')+'。請先確認保存狀況；可按 AI 智慧料理推薦生成食譜。':'沒有未過期食材可供推薦。'};render();
+const $=id=>document.getElementById(id),key='smart_food_web_test_v1';let foods=[],memory={};try{const s=JSON.parse(localStorage.getItem(key)||'{}');foods=Array.isArray(s.foods)?s.foods:[];memory=s.memory||{}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify({foods,memory}))}catch(e){$('msg').textContent='瀏覽器無法儲存資料，本次資料只保留在記憶體。'}}function taiwanClockParts(now=new Date()){
+ const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ return Object.fromEntries(formatter.formatToParts(now).map(x=>[x.type,x.value]));
+}
+function today(){const p=taiwanClockParts();return p.year+'-'+p.month+'-'+p.day;}
+function bleTaiwanClockCommand(now=new Date()){
+ const p=taiwanClockParts(now);
+ return 'CLOCK '+p.year+p.month+p.day+' '+p.hour+p.minute+p.second;
+}
+function espExpiryLevel(d){return d<=0?'expired':d<=3?'red':d<=9?'yellow':'green';}
+function days(f){return Math.round((Date.parse(f.expiry)-Date.parse(today()))/86400000)}function render(){foods.sort((a,b)=>a.expiry.localeCompare(b.expiry));$('total').textContent=foods.length;$('soon').textContent=foods.filter(f=>days(f)>=0&&days(f)<=3).length;$('late').textContent=foods.filter(f=>days(f)<0).length;$('items').replaceChildren();$('result').replaceChildren();if(!foods.length)$('items').textContent='目前沒有食品，可手動新增或載入示範食材。';foods.forEach((f,i)=>{let row=document.createElement('div');row.className='item';let info=document.createElement('div'),n=document.createElement('strong'),meta=document.createElement('small'),status=document.createElement('span'),b=document.createElement('button');n.textContent=f.name;meta.textContent=f.expiry+' · '+(f.qty||'未填數量')+(f.barcode?' · '+f.barcode:'');info.append(n,document.createElement('br'),meta);let d=days(f);status.textContent=d<0?'已過期':d===0?'今天到期':'剩 '+d+' 天';status.className=d<0?'expired':d<=3?'urgent':'';b.textContent='刪除';b.className='remove';b.onclick=()=>{if(confirm('刪除 '+f.name+' 的這筆測試資料？')){foods.splice(i,1);save();render()}};row.append(info,status,b);$('items').append(row)})}function add(name,expiry,qty,barcode){foods.push({name,expiry,qty,barcode});if(barcode)memory[barcode]=name;save();render()}$('expiry').value=today();$('barcode').onchange=()=>{let n=memory[$('barcode').value.trim()];if(typeof n==='string')$('name').value=n};$('add').onsubmit=e=>{e.preventDefault();let n=$('name').value.trim();if(!n)return;add(n,$('expiry').value,$('qty').value.trim(),$('barcode').value.trim());e.target.reset();$('expiry').value=today();$('msg').textContent='已新增測試食品。'};$('demo').onclick=()=>{if(!confirm('加入三筆示範食材？不會清除現有資料。'))return;for(let [n,q,k] of [['雞蛋','2 顆',1],['高麗菜','半顆',2],['豆漿','1 瓶',0]]){let d=new Date();d.setDate(d.getDate()+k);add(n,[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),q,'')}};$('recommend').onclick=()=>{let a=recipeFoods().slice(0,5);$('result').textContent=a.length?'優先考慮：'+a.map(f=>f.name+'（'+(days(f)===0?'今日到期':days(f)+' 天')+'）').join('、')+'。請先確認保存狀況；可按 AI 智慧料理推薦生成食譜。':'沒有未過期食材可供推薦。'};render();
 const serverMode = location.protocol === 'http:' && location.hostname === '127.0.0.1' && location.port === '8000';
 let espFoods = [], espRaw = [], espFresh = false, espEditIndex = null;
 const BLE_SERVICE='12345678-1234-5678-1234-56789abcdef0', BLE_READ='12345678-1234-5678-1234-56789abcdef1', BLE_WRITE='12345678-1234-5678-1234-56789abcdef2';
@@ -118,7 +128,7 @@ function espAvailable(){return serverMode||bleConnected();}
 function espWritable(){return serverMode||(bleConnected()&&bleAuthorized);}
 function bleText(v){return bleDecoder.decode(v).trim();}
 function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v);}
-async function bleExchange(command,accept){
+async function bleExchangeLegacy(command,accept){
  if(!bleConnected())throw new Error('BLE 未連線');
  const tx=bleWrite,rx=bleRead,bytes=bleEncoder.encode(command);
  if(bytes.length>=128)throw new Error('指令須少於 128 位元組，請縮短名稱');
@@ -126,7 +136,7 @@ async function bleExchange(command,accept){
  await tx.writeValueWithResponse(bytes);
  const deadline=Date.now()+5000;
  while(Date.now()<deadline){
-  await pause(150);
+  await pause(50);
   if(!bleConnected()||tx!==bleWrite)throw new Error('BLE 已斷線');
   const text=bleText(await rx.readValue());
   if(text===before&&!(command==='PING'&&accept(text)))continue;
@@ -136,12 +146,88 @@ async function bleExchange(command,accept){
  if(bleDevice&&bleDevice.gatt.connected)bleDevice.gatt.disconnect();
  throw new Error('等待 ESP32 回覆逾時；請重新連線並核對庫存，勿重複寫入');
 }
+let bleFastLink=null,bleFastSerial=Math.floor(Math.random()*0x100000000);
+async function bleExchangeTagged(command,accept,probe=false){
+ if(!bleConnected())throw new Error('BLE 未連線');
+ const tx=bleWrite,rx=bleRead;
+ if(bleEncoder.encode(command).length>=128)throw new Error('指令須少於 128 位元組，請縮短名稱');
+ bleFastSerial=(bleFastSerial+1)>>>0;
+ const tag='@'+bleFastSerial.toString(16).padStart(8,'0')+' ';
+ await tx.writeValueWithResponse(bleEncoder.encode(tag+command));
+ const deadline=Date.now()+5000;
+ while(Date.now()<deadline){
+  await pause(50);
+  if(!bleConnected()||tx!==bleWrite||rx!==bleRead)throw new Error('BLE 已斷線');
+  const text=bleText(await rx.readValue());
+  if(probe&&text==='ERR: INVALID COMMAND')return null;
+  if(!text.startsWith(tag))continue;
+  const reply=text.slice(tag.length);
+  if(reply.startsWith('ERR'))throw new Error(reply);
+  if(accept(reply))return reply;
+  throw new Error('BLE 回覆格式錯誤');
+ }
+ if(bleDevice&&bleDevice.gatt.connected)bleDevice.gatt.disconnect();
+ throw new Error('等待 ESP32 回覆逾時；請重新連線並核對庫存，勿重複寫入');
+}
+async function bleFastAvailable(){
+ if(!bleConnected())throw new Error('BLE 未連線');
+ const tx=bleWrite,rx=bleRead;
+ if(bleFastLink&&bleFastLink.tx===tx&&bleFastLink.rx===rx)return bleFastLink.fast;
+ await bleExchangeLegacy('PING',t=>t==='PONG'||t==='OK PING');
+ const result=await bleExchangeTagged('PING',t=>t==='PONG'||t==='OK PING',true);
+ if(!bleConnected()||tx!==bleWrite||rx!==bleRead)throw new Error('BLE 已斷線');
+ bleFastLink={tx,rx,fast:result!==null};
+ return bleFastLink.fast;
+}
+async function bleExchange(command,accept){
+ if(command==='PING'){bleFastLink=null;return bleExchangeLegacy(command,accept);}
+ if(await bleFastAvailable())return bleExchangeTagged(command,accept);
+ return bleExchangeLegacy(command,accept);
+}
 async function bleCommand(command,accept){
- // PING separates replies so an old LIST or OK cannot be mistaken for a new reply.
- await bleExchange('PING',t=>t==='PONG'||t==='OK PING');
- return bleExchange(command,accept);
+ if(command==='PING')return bleExchange(command,accept);
+ if(await bleFastAvailable())return bleExchangeTagged(command,accept);
+ await bleExchangeLegacy('PING',t=>t==='PONG'||t==='OK PING');
+ return bleExchangeLegacy(command,accept);
+}
+let bleStockProof=null;
+function bleGuardFor(expected,command){
+ const proof=bleStockProof;
+ if(!proof||!bleConnected()||proof.tx!==bleWrite||proof.rx!==bleRead||proof.key!==canonical(expected))return null;
+ const guarded='G '+proof.rev+' '+command;
+ if(bleEncoder.encode(guarded).length>=128)return null;
+ bleStockProof=null;
+ return guarded;
 }
 async function bleList(){
+ bleStockProof=null;
+ let list=[],total=null,start=1,rev;
+ try{
+  while(true){
+   const raw=await bleCommand('PAGE '+start,t=>t.startsWith('{'));
+   const page=JSON.parse(raw);
+   if(!page||page.start!==start||!Number.isInteger(page.total)||page.total<0||page.total>30||!Array.isArray(page.items))throw new Error('PAGE 格式錯誤');
+   if(total===null)total=page.total;
+   const pageRev=page.rev===undefined?null:page.rev;
+   if(pageRev!==null&&(typeof pageRev!=='string'||!/^[0-9a-f]{8}$/.test(pageRev)))throw new Error('庫存識別碼錯誤');
+   if(rev===undefined)rev=pageRev;
+   else if(rev!==pageRev)throw new Error('庫存版本已變動');
+   if(page.total!==total||page.items.length>total-list.length||(!page.items.length&&list.length<total))throw new Error('分批讀取資料不一致');
+   page.items.forEach(normalizeEspFood);
+   list.push(...page.items);
+   if(list.length===total)break;
+   start=list.length+1;
+  }
+  const after=Number(await bleCommand('COUNT',t=>/^[0-9]+$/.test(t)));
+  if(after!==total)throw new Error('讀取期間庫存已變動，請重新讀取');
+  if(rev)bleStockProof={rev,key:canonical(list),tx:bleWrite,rx:bleRead};
+  return list;
+ }catch(e){
+  if(/^ERR: (INVALID COMMAND|ITEM TOO LONG FOR PAGE)/.test(e.message))return bleListLegacy();
+  throw e;
+ }
+}
+async function bleListLegacy(){
  let list;
  try{
   const text=await bleCommand('LIST',t=>t.startsWith('['));
@@ -174,6 +260,7 @@ function bleShowOnline(){
  $('espStatusLast').textContent='最後成功通訊：'+new Date().toLocaleString('zh-TW');$('espLiveError').textContent='';
 }
 function bleReset(){
+ bleStockProof=null;
  bleRead=bleWrite=null;bleAuthorized=false;$('blePassword').value='';stopCamera();clearBarcode(false);$('espBarcodeMsg').textContent='請重新連接並驗證，再查詢條碼。';
  $('bleStatus').textContent='尚未連線';$('bleStatus').className='muted';
  invalidateEspSnapshot('BLE 已斷線；舊清單僅供參考。');showEspOffline('請重新連接 SmartFood-BLE。');updateEspControls();
@@ -199,7 +286,15 @@ $('bleAuth').onsubmit=async e=>{
  e.preventDefault();if(!bleConnected()||espBusy||espReading||scanActive)return;
  const password=$('blePassword').value.trim();$('blePassword').value='';if(!password||/\s/.test(password)){$('bleMsg').textContent='請輸入有效驗證密碼';return;}
  espBusy=true;bleAuthorized=false;clearBarcode(false);updateEspControls();
- try{await bleCommand('AUTH '+password,t=>t==='OK AUTH');bleAuthorized=true;$('bleStatus').textContent='已連線（已驗證）';$('bleMsg').textContent='驗證成功；請確認庫存後再操作。';}
+ const authStarted=performance.now();$('bleMsg').textContent='正在驗證密碼…';try{await bleCommand('AUTH '+password,t=>t==='OK AUTH');bleAuthorized=true;$('bleStatus').textContent='已連線（已驗證）';const authText='驗證成功（'+((performance.now()-authStarted)/1000).toFixed(2)+' 秒）';
+ $('bleMsg').textContent=authText+'；正在自動校時…';
+ try{
+  await bleCommand(bleTaiwanClockCommand(),t=>t==='OK CLOCK');
+  $('bleMsg').textContent=authText+'；RTC 校時成功，請確認庫存後再操作。';
+ }catch(err){
+  $('bleMsg').textContent=bleConnected()&&bleAuthorized?authText+'；RTC 校時未確認：'+err.message:'校時未確認，請重新連線。';
+ }
+ }
  catch(e){$('bleMsg').textContent='驗證未確認：'+e.message;$('bleStatus').textContent='已連線（未驗證）';}
  finally{espBusy=false;updateEspControls();}
 };
@@ -217,18 +312,18 @@ function recipeFoods(){
 }
 function renderEsp(){
  $('espTotal').textContent=espFoods.length;
- $('espSoon').textContent=espFoods.filter(f=>days(f)>0&&days(f)<=5).length;
+ $('espSoon').textContent=espFoods.filter(f=>days(f)>0&&days(f)<=9).length;
  $('espLate').textContent=espFoods.filter(f=>days(f)<=0).length;
  $('espItems').replaceChildren();
  if(!espFoods.length) $('espItems').textContent='ESP32 目前沒有食品。';
  for(const f of espFoods){
   const row=document.createElement('div'), info=document.createElement('div'), name=document.createElement('strong'), meta=document.createElement('small'), status=document.createElement('span');
-  const d=days(f), level=d<=0?'expired':d===1?'red':d<=5?'yellow':'green';
+  const d=days(f), level=espExpiryLevel(d);
   row.className='item'; name.textContent=f.name;
   meta.textContent='到期日：'+f.expiry+(f.barcode?' · 條碼：'+f.barcode:'')+((level==='red'||level==='yellow')?(f.ack===level?' · 提醒已確認':' · 提醒待確認'):'');
   info.append(name,document.createElement('br'),meta);
-  status.textContent=d<0?'已過期 '+(-d)+' 天':d===0?'今天到期':(d===1?'紅色提醒 · ':d<=5?'黃色提醒 · ':'未到期 · ')+'剩 '+d+' 天';
-  status.className=d<=1?'expired':d<=5?'urgent':'';
+  status.textContent=d<0?'已過期 '+(-d)+' 天':d===0?'今天到期':(level==='red'?'紅色提醒 · ':level==='yellow'?'黃色提醒 · ':'未到期 · ')+'剩 '+d+' 天';
+  status.className=d<=3?'expired':d<=9?'urgent':'';
   const actions=document.createElement('span'),edit=document.createElement('button'),remove=document.createElement('button');
   actions.className='esp-actions';
   edit.type=remove.type='button'; edit.className='secondary'; remove.className='remove';
@@ -403,7 +498,7 @@ async function turnOffEspLed(){
   if(serverMode){
    const r=await fetch('/api/led/off',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});data=await r.json();if(!r.ok||data.success!==true)throw new Error(data.error||'關燈未確認');
   }else{
-   const before=await bleList();await bleCommand('LED_OFF',t=>t==='OK LED_OFF');data={foods:await bleList()};
+   const before=espRaw.map(item=>({...item}));const started=performance.now();await bleCommand('LED_OFF',t=>t==='OK LED_OFF');$('espLedMsg').textContent='ESP32 已確認關燈（'+((performance.now()-started)/1000).toFixed(2)+' 秒），正在同步庫存…';data={foods:await bleList()};
    const withoutAck=items=>items.map(({ack,...rest})=>rest);
    if(canonical(withoutAck(before))!==canonical(withoutAck(data.foods)))throw new Error('食品資料核對失敗');
   }
@@ -415,11 +510,11 @@ $('espLedOff').addEventListener('click',turnOffEspLed);
 async function syncEsp(automatic=false){
  if(espBusy||espReading||scanActive||espEditIndex!==null||(automatic&&(!$('espAuto').checked||espHold||document.hidden)))return;
  if(!espAvailable()){if(!automatic)$('espState').textContent='請先連接 SmartFood-BLE 或使用 USB 備用網頁。';return;}
- espReading=true;updateEspControls();
+ espReading=true;const syncStarted=performance.now();updateEspControls();
  if(!automatic)$('espState').textContent='正在讀取 ESP32…';
  try{
   let data;if(serverMode){const status=await readEspJson('/api/esp32/status');showEspStatus(status);data=await readEspJson('/api/foods');}else{data={foods:await bleList()};bleShowOnline();}
-  acceptEspSnapshot(data,automatic?'ESP32 自動同步成功':'ESP32 手動讀取成功');
+  acceptEspSnapshot(data,(automatic?'ESP32 自動同步成功':'ESP32 手動讀取成功')+'（'+((performance.now()-syncStarted)/1000).toFixed(2)+' 秒）');
   if(!automatic)espHold=false;
   if(!automatic||!$('espAddMsg').textContent)$('espAddMsg').textContent=espFoods.length>=30?'已達 30 筆上限。':'庫存已確認；新增前請確認沒有重複食品。';
  }catch(e){
@@ -441,17 +536,20 @@ $('espAdd').onsubmit=async e=>{
  if(code&&(!validBarcode(code)||!barcodeMatch||barcodeMatch.code!==code||(barcodeMatch.name!==null&&barcodeMatch.name!==name))){$('espBarcodeMsg').textContent='請先查詢此條碼並確認商品名稱。';return;}
  if(!name||name.length>40||/[\x00-\x1f\x7f]/.test(name)||!/^\d{4}-\d{2}-\d{2}$/.test(expiry)||expiry<'2000-01-01'||expiry>'2099-12-31'){$('espAddMsg').textContent='請輸入有效名稱及到期日期。';return;}
  if(!confirm('新增至 ESP32：'+name+'（'+expiry+'）'+(code?'\n條碼：'+code:'')+'？'))return;
- closeEspEdit();$('espChangeMsg').textContent='';espBusy=true;updateEspControls();$('espAddMsg').textContent='正在寫入 ESP32，請勿關閉網頁或重複送出。';
+ closeEspEdit();$('espChangeMsg').textContent='';espBusy=true;const addStarted=performance.now();updateEspControls();$('espAddMsg').textContent='正在寫入 ESP32，請勿關閉網頁或重複送出。';
  try{
-  let data;if(serverMode){const r=await fetch('/api/foods',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,expiry})});data=await r.json();if(!r.ok||data.success!==true)throw new Error(data.error||'寫入未確認');}else{if(/[\r\n]/.test(name))throw new Error('名稱不能換行');const before=await bleList();if(canonical(before)!==canonical(espRaw))throw new Error('庫存已變更，請重新讀取');const compact=expiry.replace(/-/g,''), op=code?'ADD_SCAN':'ADD';
+  let data;if(serverMode){const r=await fetch('/api/foods',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,expiry})});data=await r.json();if(!r.ok||data.success!==true)throw new Error(data.error||'寫入未確認');}else{if(/[\r\n]/.test(name))throw new Error('名稱不能換行');const compact=expiry.replace(/-/g,''), op=code?'ADD_SCAN':'ADD';
+    const command=op+' '+(code?code+' ':'')+compact+' '+name;
+    let before=espRaw;const guarded=bleGuardFor(before,command);
+    if(!guarded){before=await bleList();if(canonical(before)!==canonical(espRaw))throw new Error('庫存已變更，請重新讀取');}
     if(code){const known=await bleLookup(code);if(known!==null&&known!==name)throw new Error('條碼已對應其他名稱，請重新查詢');}
-    await bleCommand(op+' '+(code?code+' ':'')+compact+' '+name,t=>t==='OK '+op);
+    await bleCommand(guarded||command,t=>t==='OK '+op);
     data={foods:await bleList()};const added=data.foods[before.length];
     if(data.foods.length!==before.length+1||!added||added.name!==name||added.expiry!==compact||(added.barcode||'')!==code||canonical(data.foods.slice(0,before.length))!==canonical(before))throw new Error('新增後讀回核對未通過');
     if(code&&await bleLookup(code)!==name)throw new Error('商品名稱記憶未確認');}
-  acceptEspSnapshot(data,'ESP32 新增及讀回確認成功');
+  acceptEspSnapshot(data,'ESP32 新增及讀回確認成功（'+((performance.now()-addStarted)/1000).toFixed(2)+' 秒）');
   $('espAdd').reset();clearBarcode();$('espExpiry').value=today();
-  $('espAddMsg').textContent='已新增 '+name+'。'+(espFoods.length>=30?' 已達 30 筆上限。':'');
+  $('espAddMsg').textContent='已新增 '+name+'（含讀回確認 '+((performance.now()-addStarted)/1000).toFixed(2)+' 秒）。'+(espFoods.length>=30?' 已達 30 筆上限。':'');
  }catch(err){
   espHold=true; showEspOffline('寫入結果未確認，請手動讀取核對。');
   invalidateEspSnapshot('寫入結果尚未確認，舊清單僅供參考。');
@@ -485,19 +583,20 @@ async function changeEspFood(action,index,fields){
  const label=action==='edit'?'修改':'刪除', original=espRaw[index].name;
  // Use original board order, not the displayed expiry-sorted order.
  const payload={index,expected_foods:espRaw,...fields};
- espBusy=true;closeEspEdit();updateEspControls();$('espChangeMsg').textContent='正在'+label+'，請勿關閉網頁或重複操作。';
+ espBusy=true;const changeStarted=performance.now();closeEspEdit();updateEspControls();$('espChangeMsg').textContent='正在'+label+'，請勿關閉網頁或重複操作。';
  try{
   let data;if(serverMode){const r=await fetch('/api/foods/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});data=await r.json();if(!r.ok||data.success!==true)throw new Error(data.error||'操作未確認');}else{
-    const before=await bleList();if(canonical(before)!==canonical(payload.expected_foods))throw new Error('庫存已變更，請重新讀取');
-    await bleSelect(index,before[index]);
-    if(action==='edit'){if(/[\r\n]/.test(fields.name))throw new Error('名稱不能換行');await bleExchange('EDIT '+(index+1)+' '+fields.expiry.replace(/-/g,'')+' '+fields.name,t=>t==='OK EDIT');}
-    else await bleExchange('DELETE '+(index+1),t=>t==='OK DELETE');
+    const command=action==='edit'?'EDIT '+(index+1)+' '+fields.expiry.replace(/-/g,'')+' '+fields.name:'DELETE '+(index+1);
+    let before=payload.expected_foods;const guarded=bleGuardFor(before,command);
+    if(!guarded){before=await bleList();if(canonical(before)!==canonical(payload.expected_foods))throw new Error('庫存已變更，請重新讀取');await bleSelect(index,before[index]);}
+    if(action==='edit'){if(/[\r\n]/.test(fields.name))throw new Error('名稱不能換行');await bleExchange(guarded||command,t=>t==='OK EDIT');}
+    else await bleExchange(guarded||command,t=>t==='OK DELETE');
     data={foods:await bleList()};
     if(action==='delete'){const expected=before.filter((_,i)=>i!==index);if(canonical(data.foods)!==canonical(expected))throw new Error('刪除後讀回核對未通過');}
     else if(data.foods.length!==before.length||data.foods[index]?.name!==fields.name||data.foods[index]?.expiry!==fields.expiry.replace(/-/g,''))throw new Error('修改後讀回核對未通過');
    }
-  acceptEspSnapshot(data,'ESP32 '+label+'及讀回確認成功');
-  $('espChangeMsg').textContent='已'+label+' '+original+'。';
+  acceptEspSnapshot(data,'ESP32 '+label+'及讀回確認成功（'+((performance.now()-changeStarted)/1000).toFixed(2)+' 秒）');
+  $('espChangeMsg').textContent='已'+label+' '+original+'（含讀回確認 '+((performance.now()-changeStarted)/1000).toFixed(2)+' 秒）。';
   $('espAddMsg').textContent=espFoods.length>=30?'已達 30 筆上限。':'庫存已確認；新增前請確認沒有重複食品。';
  }catch(err){
   espHold=true; showEspOffline(label+'結果未確認，請手動讀取核對。');
@@ -754,9 +853,9 @@ if(!serverMode){$('aiRecipe').hidden=true;$('checkAI').hidden=true;$('recipeSour
  food.id='sfFood';
  const home=document.createElement('section');home.id='sfHome';home.className='card';
  home.innerHTML=`<div class="sf-home-head"><h2>食品庫存總覽</h2><span id="sfHomeStatus" class="sf-home-status" role="status">尚未連線</span></div>
- <div class="stats"><div class="card">食品總數<div id="sfHomeTotal" class="num">—</div></div><div class="card">1～5 天內到期<div id="sfHomeSoon" class="num urgent">—</div></div><div class="card">今日到期／已過期<div id="sfHomeLate" class="num expired">—</div></div></div>
+ <div class="stats"><div class="card">食品總數<div id="sfHomeTotal" class="num">—</div></div><div class="card">1～9 天內到期<div id="sfHomeSoon" class="num urgent">—</div></div><div class="card">今日到期／已過期<div id="sfHomeLate" class="num expired">—</div></div></div>
  <div class="sf-reminders"><h3>食品提醒</h3><div id="sfHomeReminders">請先到食品管理連接 ESP32，並讀取庫存。</div><small id="sfHomeLast"></small></div>`;
- const ledPanel=document.createElement('div'); ledPanel.id='sfHomeLedPanel'; ledPanel.className='live-panel'; const ledTitle=document.createElement('h3'); ledTitle.textContent='硬體提醒控制'; const ledHint=document.createElement('small'); ledHint.textContent='僅關閉燈光，食品資料仍保留。'; ledPanel.append(ledTitle,$('espLedOff'),$('espLedMsg'),ledHint); home.append(ledPanel);
+ const ledPanel=document.createElement('div'); ledPanel.id='sfHomeLedPanel'; ledPanel.className='live-panel'; const ledTitle=document.createElement('h3'); ledTitle.textContent='硬體提醒控制'; const ledHint=document.createElement('small'); ledHint.textContent='僅關閉燈光，食品資料仍保留。'; const ledBtn=$('espLedOff'); ledBtn.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:12px;background:#174b3d;color:#fff;font-size:18px;font-weight:600;padding:14px 18px;box-sizing:border-box;'; ledBtn.innerHTML=`<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 18h6M10 22h4M3 3l18 18M9 3.5A7 7 0 0 1 19 10c0 2-1 3-2 4M5 8a7 7 0 0 0 3 7v1'/></svg><span>關閉燈光</span>`; ledHint.textContent='僅關閉燈光，不刪除食品資料。'; ledHint.style.cssText='display:block;text-align:center;color:#666;margin-top:8px;'; ledPanel.style.cssText='margin-top:16px;padding:0;border:0;background:transparent;'; ledPanel.append(ledBtn,$('espLedMsg'),ledHint); home.append(ledPanel);
  const settings=document.createElement('section');settings.id='sfSettings';settings.className='card';settings.innerHTML='<h2>我的設定</h2><p>器具與調味料由此管理；料理推薦會自動使用已儲存的清單。</p>';
  // Keep the existing form nodes and handlers, and their storage keys.
  const equip=$('equipmentForm').closest('section'), season=$('seasonForm').closest('section');
@@ -770,12 +869,12 @@ if(!serverMode){$('aiRecipe').hidden=true;$('checkAI').hidden=true;$('recipeSour
  function refreshHome(){
   const valid=espFresh&&!espHold&&espAvailable();
   const status=espAvailable()?(valid?'ESP32 已連線 · 庫存已確認':'ESP32 已連線 · 待讀取'):'ESP32 尚未連線';
-  const list=valid?espFoods.filter(f=>days(f)<=5):[];
+  const list=valid?espFoods.filter(f=>days(f)<=9):[];
   const snapshot=JSON.stringify([valid,status,valid?espFoods.length:0,list.map(f=>[f.name,days(f)]),$('espLast').textContent]);
   if(snapshot===refreshHome.previous)return;refreshHome.previous=snapshot;
   $('sfHomeStatus').textContent=status;$('sfHomeTotal').textContent=valid?espFoods.length:'—';$('sfHomeSoon').textContent=valid?list.filter(f=>days(f)>0).length:'—';$('sfHomeLate').textContent=valid?list.filter(f=>days(f)<=0).length:'—';
   const target=$('sfHomeReminders');target.replaceChildren();
-  if(!valid)target.textContent='請先到食品管理連接 ESP32，並讀取庫存。';else if(!list.length)target.textContent='目前沒有 5 天內到期或已過期的食品。';else for(const f of list){const d=days(f),row=document.createElement('div'),name=document.createElement('span'),state=document.createElement('span');row.className='sf-reminder';name.textContent=f.name;state.className=d<=1?'expired':'urgent';state.textContent=d<0?'已過期 '+(-d)+' 天':d===0?'今日到期':'剩餘 '+d+' 天';row.append(name,state);target.append(row);}
+  if(!valid)target.textContent='請先到食品管理連接 ESP32，並讀取庫存。';else if(!list.length)target.textContent='目前沒有 9 天內到期或已過期的食品。';else for(const f of list){const d=days(f),row=document.createElement('div'),name=document.createElement('span'),state=document.createElement('span');row.className='sf-reminder';name.textContent=f.name;state.className=d<=3?'expired':'urgent';state.textContent=d<0?'已過期 '+(-d)+' 天':d===0?'今日到期':'剩餘 '+d+' 天';row.append(name,state);target.append(row);}
   $('sfHomeLast').textContent=valid?$('espLast').textContent:'';
  }
  function show(i,scroll=true){if(active===1&&i!==1&&scanActive)stopCamera('已切換頁面，相機已關閉。');active=i;views.forEach((v,j)=>{v.hidden=i!==j;});buttons.forEach((b,j)=>{if(i===j)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(i===0)refreshHome();if(scroll)window.scrollTo({top:0,behavior:'instant'});}
