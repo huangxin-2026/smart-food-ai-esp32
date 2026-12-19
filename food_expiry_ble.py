@@ -595,7 +595,7 @@ def lcd_alert_rows():
     if today is not None:
         for i, item in enumerate(foods):
             days = days_remaining(item['expiry'], today)
-            if days <= 5:
+            if stage_for(days) != 'green':
                 rows.append((i, days))
         rows.sort(key=lambda row: (row[1], row[0]))
     return today, rows
@@ -624,7 +624,7 @@ def lcd_show_current(force=False):
             bottom = 'LATE {}D EXPIRED'.format(-remaining)
         elif remaining == 0:
             bottom = 'DUE TODAY'
-        elif remaining == 1:
+        elif stage_for(remaining) == 'red':
             bottom = 'LEFT 1D RED'
         else:
             bottom = 'LEFT {}D YELLOW'.format(remaining)
